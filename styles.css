@@ -1,0 +1,230 @@
+/* Configuración general del documento */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef2f7;
+    color: #111111;
+}
+
+/* Hoja principal del currículum */
+.cv-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 34% 66%;
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(15, 42, 68, 0.22);
+}
+
+/* Columna izquierda */
+.left-column {
+    padding: 32px 24px;
+    background-color: #0f2a44;
+    color: #ffffff;
+}
+
+.photo-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 5px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.side-section {
+    margin-bottom: 26px;
+}
+
+.side-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    padding: 7px 12px;
+    background-color: #ffffff;
+    color: #0f2a44;
+    border-radius: 999px;
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.icon {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #0f2a44;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.side-section p,
+.side-section li {
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+.contact-list,
+.skill-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.contact-list li,
+.skill-list li {
+    margin-bottom: 7px;
+}
+
+/* Columna derecha */
+.right-column {
+    padding: 46px 42px;
+    background-color: #ffffff;
+}
+
+.main-header {
+    margin-bottom: 36px;
+    padding-bottom: 22px;
+    border-bottom: 3px solid #0f2a44;
+}
+
+.main-header h1 {
+    margin: 0;
+    color: #111111;
+    font-size: 38px;
+    line-height: 1.08;
+    text-transform: uppercase;
+    letter-spacing: 0;
+}
+
+.main-header p {
+    margin: 12px 0 0;
+    color: #0f2a44;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.main-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 24px;
+    padding: 10px 16px;
+    background-color: #0f2a44;
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.main-section h2 .icon {
+    background-color: #ffffff;
+    color: #0f2a44;
+}
+
+.experience-item {
+    position: relative;
+    margin-bottom: 24px;
+    padding-left: 18px;
+    border-left: 3px solid #d6dee8;
+}
+
+.experience-item::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 4px;
+    width: 11px;
+    height: 11px;
+    background-color: #0f2a44;
+    border-radius: 50%;
+}
+
+.experience-item h3 {
+    margin: 0 0 5px;
+    color: #111111;
+    font-size: 19px;
+}
+
+.meta {
+    margin: 0 0 8px;
+    color: #4b5563;
+    font-size: 13.5px;
+    font-weight: bold;
+}
+
+.experience-item p {
+    margin: 0;
+    color: #222222;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+/* Responsive: conserva la idea de hoja, pero se adapta en pantallas pequeñas */
+@media (max-width: 850px) {
+    body {
+        padding: 14px;
+    }
+
+    .cv-page {
+        width: 100%;
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .right-column,
+    .left-column {
+        padding: 28px 22px;
+    }
+
+    .main-header h1 {
+        font-size: 30px;
+    }
+}
+
+/* Impresión y guardado como PDF */
+@media print {
+    body {
+        padding: 0;
+        background-color: #ffffff;
+    }
+
+    .cv-page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: avoid;
+    }
+
+    .left-column {
+        background-color: #0f2a44;
+        color: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .side-section h2,
+    .main-section h2 {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
